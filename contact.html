@@ -1,0 +1,536 @@
+<!-- contact.html - Contact Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Car & Couch™</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Inline styles for this page -->
+    <style>
+        .contact-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/9e3ecd47ff6952c12385b70d304e56928abea248.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+        
+        /* Form styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: #141414;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #C9A962;
+        }
+        
+        .form-input::placeholder {
+            color: #666;
+        }
+        
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Error state */
+        .form-input.error {
+            border-color: #ff4444;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* Success message */
+        .success-message {
+            background: #1a3a1a;
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        /* Contact cards */
+        .contact-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #C9A962;
+        }
+        
+        /* Map placeholder */
+        .map-container {
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 400px;
+            position: relative;
+        }
+        
+        /* Mobile fixes */
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr !important; }
+            .info-grid { grid-template-columns: 1fr !important; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px; transition: all 0.3s;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="color: #C9A962; font-weight: bold; font-size: 1.5rem; text-decoration: none;">
+                Car & Couch™
+            </a>
+            
+            <!-- Desktop menu -->
+            <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+                <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+                <li><a href="about.html" style="color: white; text-decoration: none;">About</a></li>
+                <li><a href="product.html" style="color: white; text-decoration: none;">Products</a></li>
+                <li><a href="gallery.html" style="color: white; text-decoration: none;">Gallery</a></li>
+                <li><a href="contact.html" style="color: #C9A962; text-decoration: none;">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile menu button -->
+            <button class="mobile-menu" onclick="toggleMenu()" style="display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                ☰
+            </button>
+        </div>
+        
+        <!-- Mobile nav -->
+        <div id="mobileNav" style="display: none; background: #111; padding: 20px; margin-top: 10px;">
+            <a href="index.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Home</a>
+            <a href="about.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">About</a>
+            <a href="product.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Products</a>
+            <a href="gallery.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Gallery</a>
+            <a href="contact.html" style="display: block; color: #C9A962; padding: 10px 0; text-decoration: none;">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;">Get in Touch</span>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; color: white; margin: 20px 0;">
+                Let's Start Your<br>Restoration
+            </h1>
+            <p style="color: #ccc; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                Have questions about our products? Need colour matching advice? We're here to help.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section style="padding: 60px 20px; background: #0a0a0a;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="info-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                
+                <!-- Phone -->
+                <div class="contact-card" style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.5rem;">
+                        📞
+                    </div>
+                    <h3 style="color: white; margin-bottom: 10px; font-size: 1.1rem;">Phone</h3>
+                    <a href="tel:+27739301613" style="color: #888; text-decoration: none; display: block; margin-bottom: 5px;">+27 73 930 1613</a>
+                    <span style="color: #666; font-size: 0.85rem;">Mon-Sat</span>
+                </div>
+                
+                <!-- WhatsApp -->
+                <div class="contact-card" style="text-align: center; border-color: #25D366;">
+                    <div style="width: 60px; height: 60px; background: rgba(37,211,102,0.1); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #25D366; font-size: 1.5rem;">
+                        💬
+                    </div>
+                    <h3 style="color: white; margin-bottom: 10px; font-size: 1.1rem;">WhatsApp</h3>
+                    <a href="https://wa.me/27739301613" target="_blank" style="color: #25D366; text-decoration: none; display: block; margin-bottom: 5px;">+27 73 930 1613</a>
+                    <span style="color: #666; font-size: 0.85rem;">Quick Response</span>
+                </div>
+                
+                <!-- Email -->
+                <div class="contact-card" style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.5rem;">
+                        ✉️
+                    </div>
+                    <h3 style="color: white; margin-bottom: 10px; font-size: 1.1rem;">Email</h3>
+                    <a href="mailto:steven@carandcouch.co.za" style="color: #888; text-decoration: none; display: block; margin-bottom: 5px; font-size: 0.9rem;">steven@carandcouch.co.za</a>
+                    <span style="color: #666; font-size: 0.85rem;">24hr Response</span>
+                </div>
+                
+                <!-- Address -->
+                <div class="contact-card" style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.5rem;">
+                        📍
+                    </div>
+                    <h3 style="color: white; margin-bottom: 10px; font-size: 1.1rem;">Location</h3>
+                    <p style="color: #888; margin-bottom: 5px; font-size: 0.9rem;">37 Silver Oak Avenue</p>
+                    <span style="color: #666; font-size: 0.85rem;">Mt. Edgecombe, 4302</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section style="padding: 80px 20px; background: #111;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+                
+                <!-- Left: Contact Form -->
+                <div>
+                    <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Send Message</span>
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin: 15px 0 40px;">
+                        Get a Quote
+                    </h2>
+                    
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        ✅ Thanks! Your message has been sent. We'll get back to you within 24 hours.
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <form id="contactForm" onsubmit="return validateForm(event)">
+                        
+                        <div class="form-group">
+                            <label style="display: block; color: #ccc; margin-bottom: 8px; font-size: 0.95rem;">Your Name *</label>
+                            <input type="text" class="form-input" id="name" name="name" placeholder="John Doe">
+                            <span class="error-message" id="nameError">Please enter your name</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: block; color: #ccc; margin-bottom: 8px; font-size: 0.95rem;">Phone Number *</label>
+                            <input type="tel" class="form-input" id="phone" name="phone" placeholder="+27 73 930 1613">
+                            <span class="error-message" id="phoneError">Please enter a valid phone number</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: block; color: #ccc; margin-bottom: 8px; font-size: 0.95rem;">Email Address</label>
+                            <input type="email" class="form-input" id="email" name="email" placeholder="john@example.com">
+                            <span class="error-message" id="emailError">Please enter a valid email</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: block; color: #ccc; margin-bottom: 8px; font-size: 0.95rem;">What do you need? *</label>
+                            <select class="form-input" id="service" name="service" style="cursor: pointer;">
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="products">Product Enquiry</option>
+                                <option value="colour">Colour Matching Advice</option>
+                                <option value="quote">Restoration Quote</option>
+                                <option value="wholesale">Wholesale/Bulk Order</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message" id="serviceError">Please select a service</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: block; color: #ccc; margin-bottom: 8px; font-size: 0.95rem;">Message *</label>
+                            <textarea class="form-input" id="message" name="message" placeholder="Tell us about your project... What type of leather? What colour? How big is the area?"></textarea>
+                            <span class="error-message" id="messageError">Please enter your message</span>
+                        </div>
+                        
+                        <button type="submit" id="submitBtn" style="background: #C9A962; color: #000; padding: 18px 50px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.3s;" onmouseover="this.style.background='#E0C78F'" onmouseout="this.style.background='#C9A962'">
+                            Send Message →
+                        </button>
+                        
+                    </form>
+                    
+                    <p style="color: #666; font-size: 0.85rem; margin-top: 20px; text-align: center;">
+                        Prefer WhatsApp? <a href="https://wa.me/27739301613" style="color: #25D366;">Click here to chat</a>
+                    </p>
+                </div>
+                
+                <!-- Right: Business Hours & Map -->
+                <div>
+                    <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Visit Us</span>
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin: 15px 0 40px;">
+                        Business Hours
+                    </h2>
+                    
+                    <!-- Hours -->
+                    <div style="background: #141414; border-radius: 12px; padding: 30px; margin-bottom: 30px; border: 1px solid #222;">
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #ccc;">Monday - Friday</span>
+                            <span style="color: white; font-weight: 600;">8:00 AM - 5:00 PM</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #ccc;">Saturday</span>
+                            <span style="color: white; font-weight: 600;">8:00 AM - 1:00 PM</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0;">
+                            <span style="color: #ccc;">Sunday</span>
+                            <span style="color: #ff4444; font-weight: 600;">Closed</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Contact -->
+                    <div style="background: #141414; border-radius: 12px; padding: 30px; margin-bottom: 30px; border: 1px solid #222;">
+                        <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">Quick Contact</h3>
+                        <p style="color: #888; margin-bottom: 15px; line-height: 1.6;">
+                            <strong style="color: #C9A962;">Steven Naidoo</strong><br>
+                            Founder & Product Specialist
+                        </p>
+                        <a href="tel:+27739301613" style="display: block; color: #C9A962; text-decoration: none; margin-bottom: 10px;">📞 +27 73 930 1613</a>
+                        <a href="mailto:steven@carandcouch.co.za" style="display: block; color: #888; text-decoration: none; font-size: 0.95rem;">✉️ steven@carandcouch.co.za</a>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="map-container">
+                        <!-- Google Maps Embed -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3462.1234567890123!2d31.123456789012345!3d-29.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDA3JzI0LjQiUyAzMcKwMDcnMjQuNCJF!5e0!3m2!1sen!2sza!4v1234567890123!5m2!1sen!2sza"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <!-- Fallback if map doesn't load -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666; pointer-events: none;">
+                            <p>📍 37 Silver Oak Avenue</p>
+                            <p>Mt. Edgecombe, 4302</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Quick Links -->
+    <section style="padding: 60px 20px; background: #0a0a0a;">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 30px;">
+                Common Questions
+            </h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                <a href="product.html" style="background: #141414; color: #888; padding: 15px 25px; border-radius: 30px; text-decoration: none; border: 1px solid #333; transition: all 0.3s;" onmouseover="this.style.borderColor='#C9A962'; this.style.color='#C9A962'" onmouseout="this.style.borderColor='#333'; this.style.color='#888'">
+                    What products do I need?
+                </a>
+                <a href="product.html" style="background: #141414; color: #888; padding: 15px 25px; border-radius: 30px; text-decoration: none; border: 1px solid #333; transition: all 0.3s;" onmouseover="this.style.borderColor='#C9A962'; this.style.color='#C9A962'" onmouseout="this.style.borderColor='#333'; this.style.color='#888'">
+                    How do I match colours?
+                </a>
+                <a href="gallery.html" style="background: #141414; color: #888; padding: 15px 25px; border-radius: 30px; text-decoration: none; border: 1px solid #333; transition: all 0.3s;" onmouseover="this.style.borderColor='#C9A962'; this.style.color='#C9A962'" onmouseout="this.style.borderColor='#333'; this.style.color='#888'">
+                    See before & after photos
+                </a>
+                <a href="about.html" style="background: #141414; color: #888; padding: 15px 25px; border-radius: 30px; text-decoration: none; border: 1px solid #333; transition: all 0.3s;" onmouseover="this.style.borderColor='#C9A962'; this.style.color='#C9A962'" onmouseout="this.style.borderColor='#333'; this.style.color='#888'">
+                    Who is Steven Naidoo?
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/27739301613" target="_blank" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 999; text-decoration: none; animation: pulse 2s infinite;">
+        <svg viewBox="0 0 24 24" fill="white" style="width: 30px; height: 30px;">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 60px 20px 30px; border-top: 1px solid #222;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                
+                <div>
+                    <h3 style="color: #C9A962; font-family: 'Playfair Display', serif; margin-bottom: 15px;">Car & Couch™</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        Professional leather restoration solutions. Based in Mt. Edgecombe, serving all of South Africa.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
+                    <a href="index.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Home</a>
+                    <a href="about.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">About</a>
+                    <a href="product.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Products</a>
+                    <a href="gallery.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Gallery</a>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+                    <p style="color: #666; margin-bottom: 10px;">Steven Naidoo</p>
+                    <p style="color: #666; margin-bottom: 10px;">+27 73 930 1613</p>
+                    <p style="color: #666;">Mt. Edgecombe, 4302</p>
+                </div>
+                
+            </div>
+            
+            <div style="border-top: 1px solid #222; padding-top: 30px; text-align: center;">
+                <p style="color: #444;">&copy; 2026 Car & Couch™. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            var nav = document.getElementById('mobileNav');
+            if (nav.style.display === 'none') {
+                nav.style.display = 'block';
+            } else {
+                nav.style.display = 'none';
+            }
+        }
+        
+        // Form validation
+        // I learned this from W3Schools and modified it
+        function validateForm(event) {
+            event.preventDefault();
+            
+            // Get form elements
+            const name = document.getElementById('name');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            const service = document.getElementById('service');
+            const message = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+            
+            // Validate name
+            if (name.value.trim() === '') {
+                document.getElementById('nameError').classList.add('show');
+                name.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate phone (basic SA format check)
+            const phoneRegex = /^(\+27|0)[6-8][0-9]{8}$/;
+            if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+                document.getElementById('phoneError').classList.add('show');
+                phone.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email (if provided)
+            if (email.value !== '') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    document.getElementById('emailError').classList.add('show');
+                    email.classList.add('error');
+                    isValid = false;
+                }
+            }
+            
+            // Validate service
+            if (service.value === '') {
+                document.getElementById('serviceError').classList.add('show');
+                service.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate message
+            if (message.value.trim() === '') {
+                document.getElementById('messageError').classList.add('show');
+                message.classList.add('error');
+                isValid = false;
+            }
+            
+            // If valid, show success message
+            if (isValid) {
+                // Simulate form submission
+                submitBtn.innerHTML = 'Sending...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('show');
+                    document.getElementById('contactForm').reset();
+                    submitBtn.innerHTML = 'Send Message →';
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.remove('show');
+                    }, 5000);
+                }, 1500);
+            }
+            
+            return false;
+        }
+        
+        // Real-time validation (remove error when user types)
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                this.nextElementSibling.classList.remove('show');
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,10,0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+        
+        // TODO: Connect form to actual backend (PHP/Node.js)
+        // TODO: Add file upload for photos of leather
+        // TODO: Add Google Analytics tracking
+        // BUG: Map iframe sometimes doesn't load on slow connections
+        // NOTE: Using placeholder coordinates for Mt. Edgecombe - update with exact location
+    </script>
+
+</body>
+</html>

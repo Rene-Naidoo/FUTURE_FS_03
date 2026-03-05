@@ -1,0 +1,569 @@
+<!-- gallery.html - Gallery Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Car & Couch™</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Inline styles for this page -->
+    <style>
+        .gallery-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://kimi-web-img.moonshot.cn/img/autotrimseattle.com/54f584a86148c2b19809c8ea9d98d19babd09520.jpeg');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+        
+        /* Before/After slider styles */
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .comparison-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .before-image {
+            background-image: url('https://kimi-web-img.moonshot.cn/img/wecanfixthat.com/12b5c2fa9585a7eee2938e859cf9582cfb9ed346.jpg');
+            filter: grayscale(30%) brightness(0.8);
+            z-index: 1;
+        }
+        
+        .after-image {
+            background-image: url('https://kimi-web-img.moonshot.cn/img/wecanfixthat.com/12b5c2fa9585a7eee2938e859cf9582cfb9ed346.jpg');
+            filter: saturate(1.3) contrast(1.1) brightness(1.1);
+            width: 50%;
+            z-index: 2;
+            border-right: 3px solid #C9A962;
+        }
+        
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 40px;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slider-button {
+            width: 50px;
+            height: 50px;
+            background: #C9A962;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        /* Gallery grid */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 30px 20px 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+        
+        /* Mobile fixes */
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr !important; }
+            .comparison-container { height: 250px; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px; transition: all 0.3s;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="color: #C9A962; font-weight: bold; font-size: 1.5rem; text-decoration: none;">
+                Car & Couch™
+            </a>
+            
+            <!-- Desktop menu -->
+            <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+                <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+                <li><a href="about.html" style="color: white; text-decoration: none;">About</a></li>
+                <li><a href="product.html" style="color: white; text-decoration: none;">Products</a></li>
+                <li><a href="gallery.html" style="color: #C9A962; text-decoration: none;">Gallery</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none;">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile menu button -->
+            <button class="mobile-menu" onclick="toggleMenu()" style="display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                ☰
+            </button>
+        </div>
+        
+        <!-- Mobile nav -->
+        <div id="mobileNav" style="display: none; background: #111; padding: 20px; margin-top: 10px;">
+            <a href="index.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Home</a>
+            <a href="about.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">About</a>
+            <a href="product.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Products</a>
+            <a href="gallery.html" style="display: block; color: #C9A962; padding: 10px 0; text-decoration: none;">Gallery</a>
+            <a href="contact.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;">Our Work</span>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; color: white; margin: 20px 0;">
+                Transformation<br>Gallery
+            </h1>
+            <p style="color: #ccc; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                Real results from real customers. See the power of Leather Opulence™ in action.
+            </p>
+        </div>
+    </section>
+
+    <!-- Before/After Slider Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 10px;">
+                    Before & After
+                </h2>
+                <p style="color: #888;">Drag the slider to see the transformation</p>
+            </div>
+            
+            <!-- Interactive Slider -->
+            <div class="comparison-container" id="comparisonContainer">
+                <div class="comparison-image before-image">
+                    <span style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: white; padding: 8px 16px; border-radius: 4px; font-weight: 600;">BEFORE</span>
+                </div>
+                <div class="comparison-image after-image" id="afterImage">
+                    <span style="position: absolute; top: 20px; right: 20px; background: #C9A962; color: #000; padding: 8px 16px; border-radius: 4px; font-weight: 600;">AFTER</span>
+                </div>
+                <div class="slider-handle" id="sliderHandle">
+                    <div class="slider-button">↔</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; color: #666; font-size: 0.9rem;">
+                <p>Leather car seat restoration using Leather Opulence™ Foam Cleaner, Conditioner, and Dye</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid Section -->
+    <section style="padding: 80px 20px; background: #111;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Portfolio</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-top: 15px;">
+                    Recent Projects
+                </h2>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                
+                <!-- Large item -->
+                <div class="gallery-item" style="grid-column: span 2; grid-row: span 2; height: 500px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/carlexdesign.com/3a4e0900fd956e19ebaa184fe2be96f4440decfb.jpg" alt="Luxury Car Interior" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Porsche Interior</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Complete leather restoration</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 240px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/wakeson.co.uk/e3658f1ede27fa7ba8acbc18c4fe02da00b565fc.jpg" alt="Steering Wheel" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Steering Wheel</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Worn to premium finish</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 240px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ilikeautodetailing.co.uk/e6a03f457ecf85b3e32cbcc7125de0c5c9d1f450.webp" alt="Detail Work" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Detail Work</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Precision restoration</p>
+                    </div>
+                </div>
+                
+                <!-- Wide item -->
+                <div class="gallery-item" style="grid-column: span 2; height: 250px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/9e3ecd47ff6952c12385b70d304e56928abea248.jpg" alt="Black Leather Seats" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Mercedes Seats</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Factory-quality finish</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 250px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/7c86a1c12ffeaf4aba51adee1887099254e4dde7.jpg" alt="Texture Detail" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Texture Detail</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Preserving natural grain</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 250px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/autotrimseattle.com/54f584a86148c2b19809c8ea9d98d19babd09520.jpeg" alt="Red Interior" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Red Leather</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Colour restoration</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 250px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/leathercircle.com/acf4255310effd1891edc1fc94d82d99ef54c6ff.jpg" alt="Application Process" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Application</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Professional technique</p>
+                    </div>
+                </div>
+                
+                <!-- Regular item -->
+                <div class="gallery-item" style="height: 250px;" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg" alt="Products" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">
+                        <h3 style="color: white; margin-bottom: 5px;">Product Line</h3>
+                        <p style="color: #C9A962; font-size: 0.9rem;">Leather Opulence™</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Load More Button -->
+            <div style="text-align: center; margin-top: 50px;">
+                <button onclick="loadMore()" id="loadMoreBtn" style="background: transparent; border: 2px solid #C9A962; color: #C9A962; padding: 15px 40px; font-size: 1rem; cursor: pointer; border-radius: 4px; transition: all 0.3s;">
+                    Load More Photos
+                </button>
+                <p id="loadingText" style="color: #666; display: none; margin-top: 20px;">Loading...</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Testimonials</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-top: 15px;">
+                    What Customers Say
+                </h2>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                
+                <div style="background: #141414; padding: 30px; border-radius: 12px; border: 1px solid #222;">
+                    <div style="color: #C9A962; font-size: 1.5rem; margin-bottom: 15px;">★★★★★</div>
+                    <p style="color: #ccc; line-height: 1.7; margin-bottom: 20px; font-style: italic;">
+                        "Restored my 10-year-old BMW seats to look brand new. The Leather Opulence dye matched perfectly!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #666;">👤</div>
+                        <div>
+                            <div style="color: white; font-weight: 600;">John M.</div>
+                            <div style="color: #666; font-size: 0.9rem;">Durban, South Africa</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #141414; padding: 30px; border-radius: 12px; border: 1px solid #222;">
+                    <div style="color: #C9A962; font-size: 1.5rem; margin-bottom: 15px;">★★★★★</div>
+                    <p style="color: #ccc; line-height: 1.7; margin-bottom: 20px; font-style: italic;">
+                        "Saved my leather couch from the landfill. Professional results with easy application. Highly recommend!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #666;">👤</div>
+                        <div>
+                            <div style="color: white; font-weight: 600;">Sarah K.</div>
+                            <div style="color: #666; font-size: 0.9rem;">Mt. Edgecombe</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #141414; padding: 30px; border-radius: 12px; border: 1px solid #222;">
+                    <div style="color: #C9A962; font-size: 1.5rem; margin-bottom: 15px;">★★★★★</div>
+                    <p style="color: #ccc; line-height: 1.7; margin-bottom: 20px; font-style: italic;">
+                        "The conditioner keeps my steering wheel looking and feeling luxurious. Steven knows his stuff!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #666;">👤</div>
+                        <div>
+                            <div style="color: white; font-weight: 600;">Mike T.</div>
+                            <div style="color: #666; font-size: 0.9rem;">Umhlanga</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 100px 20px; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://kimi-web-img.moonshot.cn/img/carlexdesign.com/3a4e0900fd956e19ebaa184fe2be96f4440decfb.jpg'); background-size: cover; background-position: center; text-align: center;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 20px;">
+                Ready for Your Own<br>Transformation?
+            </h2>
+            <p style="color: #ccc; margin-bottom: 40px; font-size: 1.1rem;">
+                Join our satisfied customers and restore your leather to its former glory.
+            </p>
+            <a href="contact.html" style="background: #C9A962; color: #000; padding: 18px 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: 4px; display: inline-block;">
+                Get Started →
+            </a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/27739301613" target="_blank" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 999; text-decoration: none;">
+        <svg viewBox="0 0 24 24" fill="white" style="width: 30px; height: 30px;">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Full size" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 60px 20px 30px; border-top: 1px solid #222;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                
+                <div>
+                    <h3 style="color: #C9A962; font-family: 'Playfair Display', serif; margin-bottom: 15px;">Car & Couch™</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        Premium leather restoration solutions. Real results, real leather, real difference.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
+                    <a href="index.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Home</a>
+                    <a href="about.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">About</a>
+                    <a href="product.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Products</a>
+                    <a href="gallery.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Gallery</a>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+                    <p style="color: #666; margin-bottom: 10px;">Steven Naidoo</p>
+                    <p style="color: #666; margin-bottom: 10px;">+27 73 930 1613</p>
+                    <p style="color: #666;">Mt. Edgecombe, 4302</p>
+                </div>
+                
+            </div>
+            
+            <div style="border-top: 1px solid #222; padding-top: 30px; text-align: center;">
+                <p style="color: #444;">&copy; 2026 Car & Couch™. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            var nav = document.getElementById('mobileNav');
+            if (nav.style.display === 'none') {
+                nav.style.display = 'block';
+            } else {
+                nav.style.display = 'none';
+            }
+        }
+        
+        // Before/After Slider functionality
+        // I modified this from a CodePen I found
+        const container = document.getElementById('comparisonContainer');
+        const afterImage = document.getElementById('afterImage');
+        const sliderHandle = document.getElementById('sliderHandle');
+        let isDragging = false;
+        
+        // Mouse events
+        sliderHandle.addEventListener('mousedown', () => isDragging = true);
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e);
+        });
+        
+        // Touch events for mobile
+        sliderHandle.addEventListener('touchstart', () => isDragging = true);
+        document.addEventListener('touchend', () => isDragging = false);
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.touches[0]);
+        });
+        
+        // Click on container to jump
+        container.addEventListener('click', (e) => {
+            updateSlider(e);
+        });
+        
+        function updateSlider(e) {
+            const rect = container.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            
+            // Keep within bounds
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            
+            const percentage = (x / rect.width) * 100;
+            
+            afterImage.style.width = percentage + '%';
+            sliderHandle.style.left = percentage + '%';
+        }
+        
+        // Lightbox functionality
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        }
+        
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Load more photos (simulation)
+        function loadMore() {
+            const btn = document.getElementById('loadMoreBtn');
+            const loadingText = document.getElementById('loadingText');
+            
+            btn.style.display = 'none';
+            loadingText.style.display = 'block';
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                loadingText.textContent = 'No more photos to load.';
+                loadingText.style.color = '#C9A962';
+            }, 2000);
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,10,0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+        
+        // TODO: Add image lazy loading for better performance
+        // TODO: Add filter by category (cars, furniture, etc.)
+        // TODO: Add social media sharing buttons
+        // BUG: Slider jumps on mobile sometimes - need to fix touch events
+        // NOTE: Images are placeholders - replace with actual customer photos
+    </script>
+
+</body>
+</html>

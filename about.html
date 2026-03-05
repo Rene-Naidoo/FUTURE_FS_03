@@ -1,0 +1,393 @@
+<!-- about.html - About Us Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Car & Couch™</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Some inline styles -->
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://kimi-web-img.moonshot.cn/img/carlexdesign.com/3a4e0900fd956e19ebaa184fe2be96f4440decfb.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+        
+        /* Stats counter animation */
+        .stat-number {
+            font-size: 3rem;
+            color: #C9A962;
+            font-weight: bold;
+        }
+        
+        /* Mobile fixes */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr !important; }
+            .stats-grid { grid-template-columns: 1fr !important; }
+            .founder-grid { grid-template-columns: 1fr !important; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px; transition: all 0.3s;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="color: #C9A962; font-weight: bold; font-size: 1.5rem; text-decoration: none;">
+                Car & Couch™
+            </a>
+            
+            <!-- Desktop menu -->
+            <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+                <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+                <li><a href="about.html" style="color: #C9A962; text-decoration: none;">About</a></li>
+                <li><a href="product.html" style="color: white; text-decoration: none;">Products</a></li>
+                <li><a href="gallery.html" style="color: white; text-decoration: none;">Gallery</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none;">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile menu button -->
+            <button class="mobile-menu" onclick="toggleMenu()" style="display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                ☰
+            </button>
+        </div>
+        
+        <!-- Mobile nav -->
+        <div id="mobileNav" style="display: none; background: #111; padding: 20px; margin-top: 10px;">
+            <a href="index.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Home</a>
+            <a href="about.html" style="display: block; color: #C9A962; padding: 10px 0; text-decoration: none;">About</a>
+            <a href="product.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Products</a>
+            <a href="gallery.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Gallery</a>
+            <a href="contact.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;">Our Story</span>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; color: white; margin: 20px 0;">
+                Crafted for<br>Leather Perfection
+            </h1>
+            <p style="color: #ccc; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                From a simple idea to a trusted brand—discover how Car & Couch™ became South Africa's choice for leather restoration.
+            </p>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div class="about-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            
+            <!-- Left: Text -->
+            <div>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: white; margin-bottom: 25px;">
+                    Preserving Leather,<br>One Piece at a Time
+                </h2>
+                <p style="color: #888; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem;">
+                    Car & Couch™ was founded by <strong style="color: #C9A962;">Steven Naidoo</strong> with a simple mission: provide professional-grade leather care products that actually work. 
+                </p>
+                <p style="color: #888; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem;">
+                    We believe in <span style="color: #C9A962;">restoration over replacement</span>. Why discard worn leather when you can revive it? Our Leather Opulence™ line helps you maintain the beauty and value of your automotive and furniture leather.
+                </p>
+                <p style="color: #888; line-height: 1.8; font-size: 1.05rem;">
+                    Based in Mt. Edgecombe, we serve customers across South Africa who demand quality results without the professional price tag.
+                </p>
+            </div>
+            
+            <!-- Right: Image -->
+            <div style="position: relative;">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg" alt="Our Products" style="width: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+                <!-- Floating badge -->
+                <div style="position: absolute; bottom: -20px; left: -20px; background: #C9A962; color: #000; padding: 20px 30px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: bold;">26+</div>
+                    <div style="font-size: 0.9rem;">Years of<br>Excellence</div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 60px 20px; background: #111; border-top: 1px solid #222; border-bottom: 1px solid #222;">
+        <div class="stats-grid" style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center;">
+            
+            <div class="stat-box">
+                <div class="stat-number" data-target="500">0</div>
+                <div style="color: #888; margin-top: 10px;">Happy Customers</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-number" data-target="98">0</div>
+                <div style="color: #888; margin-top: 10px;">% Satisfaction Rate</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-number" data-target="3">0</div>
+                <div style="color: #888; margin-top: 10px;">Core Products</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Mission/Vision Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">What Drives Us</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-top: 15px;">
+                    Our Mission & Values
+                </h2>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                
+                <!-- Mission -->
+                <div style="background: #141414; padding: 40px; border-radius: 12px; border: 1px solid #222; text-align: center;">
+                    <div style="width: 70px; height: 70px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.8rem;">
+                        🎯
+                    </div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.4rem;">Our Mission</h3>
+                    <p style="color: #888; line-height: 1.7;">
+                        To provide accessible, professional-grade leather restoration products that help customers preserve their investments and reduce waste.
+                    </p>
+                </div>
+                
+                <!-- Vision -->
+                <div style="background: #141414; padding: 40px; border-radius: 12px; border: 1px solid #222; text-align: center;">
+                    <div style="width: 70px; height: 70px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.8rem;">
+                        👁️
+                    </div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.4rem;">Our Vision</h3>
+                    <p style="color: #888; line-height: 1.7;">
+                        To become South Africa's most trusted name in leather care, known for quality products that deliver real results.
+                    </p>
+                </div>
+                
+                <!-- Values -->
+                <div style="background: #141414; padding: 40px; border-radius: 12px; border: 1px solid #222; text-align: center;">
+                    <div style="width: 70px; height: 70px; background: rgba(201,169,98,0.1); border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 1.8rem;">
+                        💎
+                    </div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.4rem;">Our Values</h3>
+                    <p style="color: #888; line-height: 1.7;">
+                        Quality first, customer satisfaction, sustainability, and honest pricing. No compromises, no shortcuts.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section style="padding: 80px 20px; background: #111;">
+        <div class="founder-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            
+            <!-- Left: Image -->
+            <div style="position: relative;">
+                <div style="background: #1a1a1a; padding: 40px; border-radius: 12px; border: 1px solid #333; text-align: center;">
+                    <!-- Placeholder for founder image -->
+                    <div style="width: 200px; height: 200px; background: #222; border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 4rem;">
+                        👤
+                    </div>
+                    <h3 style="color: white; font-size: 1.5rem; margin-bottom: 5px;">Steven Naidoo</h3>
+                    <p style="color: #C9A962; margin-bottom: 20px;">Founder & Product Developer</p>
+                    <p style="color: #666; font-size: 0.9rem; font-style: italic;">
+                        "Quality leather deserves quality care."
+                    </p>
+                </div>
+                <!-- Decorative element -->
+                <div style="position: absolute; top: -10px; right: -10px; width: 100px; height: 100px; border: 2px solid #C9A962; border-radius: 12px; z-index: -1; opacity: 0.5;"></div>
+            </div>
+            
+            <!-- Right: Story -->
+            <div>
+                <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">The Founder</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin: 15px 0 25px;">
+                    From Passion to<br>Profession
+                </h2>
+                <p style="color: #888; line-height: 1.8; margin-bottom: 20px;">
+                    Steven started Car & Couch™ after struggling to find quality leather care products for his own vehicle. Frustrated by overpriced options that didn't deliver, he decided to create something better.
+                </p>
+                <p style="color: #888; line-height: 1.8; margin-bottom: 20px;">
+                    Through years of research and testing, he developed the <strong style="color: #C9A962;">Leather Opulence™</strong> line—products that combine professional results with easy application.
+                </p>
+                <p style="color: #888; line-height: 1.8; margin-bottom: 30px;">
+                    Today, Steven personally oversees product quality and customer satisfaction, ensuring every bottle meets his high standards.
+                </p>
+                <a href="contact.html" style="background: #C9A962; color: #000; padding: 12px 30px; text-decoration: none; font-weight: 600; border-radius: 4px; display: inline-block;">
+                    Work With Us →
+                </a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Why Us</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-top: 15px;">
+                    The Car & Couch™ Difference
+                </h2>
+            </div>
+            
+            <div style="display: grid; gap: 20px;">
+                
+                <div style="display: flex; align-items: flex-start; gap: 20px; background: #141414; padding: 30px; border-radius: 8px; border-left: 4px solid #C9A962;">
+                    <div style="color: #C9A962; font-size: 1.5rem; font-weight: bold;">01</div>
+                    <div>
+                        <h4 style="color: white; margin-bottom: 10px;">pH-Balanced Formula</h4>
+                        <p style="color: #888; line-height: 1.6;">Gentle on leather, preventing long-term damage while effectively cleaning and conditioning.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 20px; background: #141414; padding: 30px; border-radius: 8px; border-left: 4px solid #C9A962;">
+                    <div style="color: #C9A962; font-size: 1.5rem; font-weight: bold;">02</div>
+                    <div>
+                        <h4 style="color: white; margin-bottom: 10px;">Suitable For Most Leather</h4>
+                        <p style="color: #888; line-height: 1.6;">Works on car seats, furniture, handbags, and accessories—genuine leather types.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 20px; background: #141414; padding: 30px; border-radius: 8px; border-left: 4px solid #C9A962;">
+                    <div style="color: #C9A962; font-size: 1.5rem; font-weight: bold;">03</div>
+                    <div>
+                        <h4 style="color: white; margin-bottom: 10px;">Nourishing Ingredients</h4>
+                        <p style="color: #888; line-height: 1.6;">Hydrates and protects leather from drying out, cracking, and premature aging.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 20px; background: #141414; padding: 30px; border-radius: 8px; border-left: 4px solid #C9A962;">
+                    <div style="color: #C9A962; font-size: 1.5rem; font-weight: bold;">04</div>
+                    <div>
+                        <h4 style="color: white; margin-bottom: 10px;">Easy Application</h4>
+                        <p style="color: #888; line-height: 1.6;">Convenient aerosol spray ensures even application every time for perfect results.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 100px 20px; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/9e3ecd47ff6952c12385b70d304e56928abea248.jpg'); background-size: cover; background-position: center; text-align: center;">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 20px;">
+                Ready to Experience<br>the Difference?
+            </h2>
+            <p style="color: #ccc; margin-bottom: 40px; font-size: 1.1rem;">
+                Join hundreds of satisfied customers who trust Car & Couch™ for their leather restoration needs.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="product.html" style="background: #C9A962; color: #000; padding: 15px 35px; text-decoration: none; font-weight: 600; border-radius: 4px;">
+                    View Products
+                </a>
+                <a href="contact.html" style="border: 2px solid #C9A962; color: #C9A962; padding: 15px 35px; text-decoration: none; font-weight: 600; border-radius: 4px;">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 60px 20px 30px; border-top: 1px solid #222;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                
+                <div>
+                    <h3 style="color: #C9A962; font-family: 'Playfair Display', serif; margin-bottom: 15px;">Car & Couch™</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        Premium leather restoration solutions for automotive and furniture. Professional grade products for everyone.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
+                    <a href="index.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Home</a>
+                    <a href="about.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">About</a>
+                    <a href="product.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Products</a>
+                    <a href="gallery.html" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Gallery</a>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+                    <p style="color: #666; margin-bottom: 10px;">Steven Naidoo</p>
+                    <p style="color: #666; margin-bottom: 10px;">+27 73 930 1613</p>
+                    <p style="color: #666;">37 Silver Oak Avenue<br>Mt. Edgecombe, 4302</p>
+                </div>
+                
+            </div>
+            
+            <div style="border-top: 1px solid #222; padding-top: 30px; text-align: center;">
+                <p style="color: #444;">&copy; 2026 Car & Couch™. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            var nav = document.getElementById('mobileNav');
+            if (nav.style.display === 'none') {
+                nav.style.display = 'block';
+            } else {
+                nav.style.display = 'none';
+            }
+        }
+        
+        // Animated counter for stats
+        // I learned this from a YouTube tutorial
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + (target === 98 ? '%' : '+');
+                }
+            });
+        }
+        
+        // Start animation when page loads
+        window.addEventListener('load', animateCounters);
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,10,0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+        
+    </script>
+
+</body>
+</html>

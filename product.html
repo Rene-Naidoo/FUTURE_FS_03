@@ -1,0 +1,602 @@
+<!-- product.html - Products Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Car & Couch™</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Inline styles for this page -->
+    <style>
+        .product-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+        
+        /* Product card hover effect */
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(201,169,98,0.2);
+        }
+        
+        /* Colour dots */
+        .colour-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .colour-dot:hover {
+            border-color: #C9A962;
+            transform: scale(1.2);
+        }
+        
+        /* FAQ accordion */
+        .faq-answer {
+            display: none;
+            padding: 15px;
+            background: #0a0a0a;
+            color: #888;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        
+        /* Mobile fixes */
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr !important; }
+            .specs-table { font-size: 0.9rem; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px; transition: all 0.3s;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="color: #C9A962; font-weight: bold; font-size: 1.5rem; text-decoration: none;">
+                Car & Couch™
+            </a>
+            
+            <!-- Desktop menu -->
+            <ul style="list-style: none; display: flex; gap: 30px; margin: 0;">
+                <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+                <li><a href="about.html" style="color: white; text-decoration: none;">About</a></li>
+                <li><a href="product.html" style="color: #C9A962; text-decoration: none;">Products</a></li>
+                <li><a href="gallery.html" style="color: white; text-decoration: none;">Gallery</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none;">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile menu button -->
+            <button class="mobile-menu" onclick="toggleMenu()" style="display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                ☰
+            </button>
+        </div>
+        
+        <!-- Mobile nav -->
+        <div id="mobileNav" style="display: none; background: #111; padding: 20px; margin-top: 10px;">
+            <a href="index.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Home</a>
+            <a href="about.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">About</a>
+            <a href="product.html" style="display: block; color: #C9A962; padding: 10px 0; text-decoration: none;">Products</a>
+            <a href="gallery.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Gallery</a>
+            <a href="contact.html" style="display: block; color: white; padding: 10px 0; text-decoration: none;">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="product-hero">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <span style="color: #C9A962; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;">Leather Opulence™</span>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; color: white; margin: 20px 0;">
+                Professional<br>Product Line
+            </h1>
+            <p style="color: #ccc; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                Clean, Condition, and Protect—everything you need for complete leather care.
+            </p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <!-- Product 1: Foam Cleaner -->
+            <div class="product-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; background: #111; border-radius: 16px; overflow: hidden; margin-bottom: 60px; border: 1px solid #222;">
+                
+                <!-- Product Image -->
+                <div style="background: #141414; padding: 60px; text-align: center;">
+                    <div style="position: relative; display: inline-block;">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg" alt="Foam Cleaner" style="max-width: 250px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <!-- Step badge -->
+                        <div style="position: absolute; top: -15px; right: -15px; background: #C9A962; color: #000; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                            STEP 1
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <span style="color: #C9A962; font-size: 2rem; font-weight: bold;">R199</span>
+                        <span style="color: #666; text-decoration: line-through; margin-left: 10px;">R249</span>
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div style="padding: 60px;">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 15px;">
+                        Foam Cleaner
+                    </h2>
+                    <p style="color: #C9A962; font-size: 1.1rem; margin-bottom: 25px;">
+                        Removes dirt, grime and oils from leather surfaces
+                    </p>
+                    <p style="color: #888; line-height: 1.8; margin-bottom: 30px;">
+                        Our pH-balanced foam cleaner gently lifts dirt and contaminants without damaging leather. 
+                        Prepares surface for conditioning and dye application. Leaves leather looking clean, 
+                        refreshed and revitalized.
+                    </p>
+                    
+                    <!-- Features list -->
+                    <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Removes dirt, grime and oils effectively
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            pH-balanced formula safe for leather
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Prepares surface for next steps
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            500ml aerosol spray
+                        </li>
+                    </ul>
+                    
+                    <!-- CTA -->
+                    <a href="contact.html" style="background: #C9A962; color: #000; padding: 15px 40px; text-decoration: none; font-weight: 600; border-radius: 4px; display: inline-block; margin-right: 15px;">
+                        Order Now →
+                    </a>
+                    <button onclick="alert('Added to wishlist!')" style="background: transparent; border: 1px solid #444; color: #888; padding: 15px 20px; border-radius: 4px; cursor: pointer;">
+                        ♡ Save
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2: Conditioner -->
+            <div class="product-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; background: #111; border-radius: 16px; overflow: hidden; margin-bottom: 60px; border: 1px solid #222;">
+                
+                <!-- Product Info (reversed order) -->
+                <div style="padding: 60px;">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 15px;">
+                        Conditioner
+                    </h2>
+                    <p style="color: #C9A962; font-size: 1.1rem; margin-bottom: 25px;">
+                        Moisturizes and protects leather from drying out
+                    </p>
+                    <p style="color: #888; line-height: 1.8; margin-bottom: 30px;">
+                        Deeply penetrating conditioner that restores natural oils to leather. 
+                        Prevents cracking, fading and premature aging. Regular use extends 
+                        the life of your leather goods significantly.
+                    </p>
+                    
+                    <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Deeply moisturizes and hydrates
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Restores natural softness and flexibility
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Protects against cracking and dryness
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            300ml bottle with applicator
+                        </li>
+                    </ul>
+                    
+                    <a href="contact.html" style="background: #C9A962; color: #000; padding: 15px 40px; text-decoration: none; font-weight: 600; border-radius: 4px; display: inline-block; margin-right: 15px;">
+                        Order Now →
+                    </a>
+                    <button onclick="alert('Added to wishlist!')" style="background: transparent; border: 1px solid #444; color: #888; padding: 15px 20px; border-radius: 4px; cursor: pointer;">
+                        ♡ Save
+                    </button>
+                </div>
+                
+                <!-- Product Image -->
+                <div style="background: #141414; padding: 60px; text-align: center;">
+                    <div style="position: relative; display: inline-block;">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg" alt="Conditioner" style="max-width: 250px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <div style="position: absolute; top: -15px; right: -15px; background: #C9A962; color: #000; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                            STEP 2
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <span style="color: #C9A962; font-size: 2rem; font-weight: bold;">R249</span>
+                        <span style="color: #666; text-decoration: line-through; margin-left: 10px;">R299</span>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Product 3: Leather Dye -->
+            <div class="product-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; background: #111; border-radius: 16px; overflow: hidden; border: 2px solid #C9A962;">
+                
+                <!-- Product Image -->
+                <div style="background: #141414; padding: 60px; text-align: center;">
+                    <div style="position: relative; display: inline-block;">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.ridershouse.com/d94836d6c8c4318af9e55c0227c30a1f27079e6e.jpg" alt="Leather Dye" style="max-width: 250px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <div style="position: absolute; top: -15px; right: -15px; background: #C9A962; color: #000; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                            RESTORE
+                        </div>
+                    </div>
+                    
+                    <!-- Colour options -->
+                    <div style="margin-top: 30px;">
+                        <p style="color: #888; margin-bottom: 15px; font-size: 0.9rem;">Available Colours:</p>
+                        <div>
+                            <span class="colour-dot" style="background: #1a1a1a; border-color: #fff;" title="Black"></span>
+                            <span class="colour-dot" style="background: #8B4513;" title="Brown"></span>
+                            <span class="colour-dot" style="background: #D2691E;" title="Tan"></span>
+                            <span class="colour-dot" style="background: #A0522D;" title="Saddle"></span>
+                            <span class="colour-dot" style="background: #CD853F;" title="Peru"></span>
+                            <span class="colour-dot" style="background: #8B0000;" title="Burgundy"></span>
+                            <span class="colour-dot" style="background: #2F4F4F;" title="Slate"></span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <span style="color: #C9A962; font-size: 2rem; font-weight: bold;">R299</span>
+                        <span style="color: #666; text-decoration: line-through; margin-left: 10px;">R349</span>
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div style="padding: 60px;">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 15px;">
+                        Leather Dye
+                    </h2>
+                    <p style="color: #C9A962; font-size: 1.1rem; margin-bottom: 25px;">
+                        Restores colour and enhances appearance
+                    </p>
+                    <p style="color: #888; line-height: 1.8; margin-bottom: 30px;">
+                        Professional-grade leather dye that penetrates deep for lasting colour. 
+                        Perfect for restoring faded car seats, couches, and accessories. 
+                        Fast-drying formula with flexible finish.
+                    </p>
+                    
+                    <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Restores colour to faded leather
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            7 colours available (custom matching possible)
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0; border-bottom: 1px solid #222;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            Fast drying, flexible finish
+                        </li>
+                        <li style="color: #ccc; padding: 10px 0;">
+                            <span style="color: #C9A962; margin-right: 10px;">✓</span> 
+                            150ml bottle (covers ~2m²)
+                        </li>
+                    </ul>
+                    
+                    <a href="contact.html" style="background: #C9A962; color: #000; padding: 15px 40px; text-decoration: none; font-weight: 600; border-radius: 4px; display: inline-block; margin-right: 15px;">
+                        Order Now →
+                    </a>
+                    <button onclick="alert('Added to wishlist!')" style="background: transparent; border: 1px solid #444; color: #888; padding: 15px 20px; border-radius: 4px; cursor: pointer;">
+                        ♡ Save
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Complete Kit Section -->
+    <section style="padding: 80px 20px; background: #111;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 20px;">
+                Complete Restoration Kit
+            </h2>
+            <p style="color: #888; margin-bottom: 40px; font-size: 1.1rem;">
+                Get all 3 products together and save 20%
+            </p>
+            
+            <div style="background: #0a0a0a; border: 2px solid #C9A962; border-radius: 16px; padding: 40px; display: inline-block;">
+                <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 0.7rem;">CLEANER</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 0.7rem;">CONDITIONER</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #C9A962; font-size: 0.7rem;">DYE</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 30px;">
+                    <span style="color: #C9A962; font-size: 3rem; font-weight: bold;">R599</span>
+                    <span style="color: #666; text-decoration: line-through; margin-left: 15px; font-size: 1.5rem;">R747</span>
+                    <div style="color: #4CAF50; margin-top: 10px;">You save R148!</div>
+                </div>
+                
+                <a href="contact.html" style="background: #C9A962; color: #000; padding: 18px 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: 4px; display: inline-block;">
+                    Get the Complete Kit →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Table -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 40px; text-align: center;">
+                Technical Specifications
+            </h2>
+            
+            <!-- Using TABLE for specs (old school but works) -->
+            <table class="specs-table" style="width: 100%; border-collapse: collapse; background: #111; border-radius: 8px; overflow: hidden;">
+                <thead>
+                    <tr style="background: #1a1a1a;">
+                        <th style="padding: 20px; text-align: left; color: #C9A962; border-bottom: 1px solid #333;">Specification</th>
+                        <th style="padding: 20px; text-align: left; color: #C9A962; border-bottom: 1px solid #333;">Foam Cleaner</th>
+                        <th style="padding: 20px; text-align: left; color: #C9A962; border-bottom: 1px solid #333;">Conditioner</th>
+                        <th style="padding: 20px; text-align: left; color: #C9A962; border-bottom: 1px solid #333;">Leather Dye</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 15px 20px; color: #888; border-bottom: 1px solid #222;">Volume</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">500ml</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">300ml</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">150ml</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; color: #888; border-bottom: 1px solid #222;">Coverage</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">~5m²</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">~4m²</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">~2m²</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; color: #888; border-bottom: 1px solid #222;">Drying Time</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">10-15 min</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">2-4 hours</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">2-4 hours</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; color: #888; border-bottom: 1px solid #222;">Application</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">Aerosol spray</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">Cloth/sponge</td>
+                        <td style="padding: 15px 20px; color: #ccc; border-bottom: 1px solid #222;">Sponge/brush</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; color: #888;">pH Level</td>
+                        <td style="padding: 15px 20px; color: #ccc;">Neutral (7.0)</td>
+                        <td style="padding: 15px 20px; color: #ccc;">Neutral (7.0)</td>
+                        <td style="padding: 15px 20px; color: #ccc;">Slightly acidic (6.5)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 80px 20px; background: #111;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 40px; text-align: center;">
+                Frequently Asked Questions
+            </h2>
+            
+            <!-- FAQ Item 1 -->
+            <div style="margin-bottom: 15px; border: 1px solid #333; border-radius: 8px; overflow: hidden;">
+                <button onclick="toggleFaq(this)" style="width: 100%; background: #1a1a1a; border: none; padding: 20px; text-align: left; color: white; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                    Is this safe for car interiors?
+                    <span style="font-size: 1.5rem; transition: transform 0.3s;">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes! Our Leather Opulence™ line is specifically designed for automotive leather. 
+                    It withstands temperature variations, UV exposure, and daily use without cracking or peeling.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div style="margin-bottom: 15px; border: 1px solid #333; border-radius: 8px; overflow: hidden;">
+                <button onclick="toggleFaq(this)" style="width: 100%; background: #1a1a1a; border: none; padding: 20px; text-align: left; color: white; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                    Can I use this on my leather couch?
+                    <span style="font-size: 1.5rem; transition: transform 0.3s;">+</span>
+                </button>
+                <div class="faq-answer">
+                    Absolutely. Our products work excellently on furniture leather. The pH-balanced 
+                    formula is safe for most genuine leather types including couches, chairs, and ottomans.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div style="margin-bottom: 15px; border: 1px solid #333; border-radius: 8px; overflow: hidden;">
+                <button onclick="toggleFaq(this)" style="width: 100%; background: #1a1a1a; border: none; padding: 20px; text-align: left; color: white; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                    How long does the dye last?
+                    <span style="font-size: 1.5rem; transition: transform 0.3s;">+</span>
+                </button>
+                <div class="faq-answer">
+                    With proper care, our leather dye lasts 5+ years. We recommend conditioning 
+                    every 6 months to maintain optimal appearance and protection.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div style="margin-bottom: 15px; border: 1px solid #333; border-radius: 8px; overflow: hidden;">
+                <button onclick="toggleFaq(this)" style="width: 100%; background: #1a1a1a; border: none; padding: 20px; text-align: left; color: white; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                    Do you offer colour matching?
+                    <span style="font-size: 1.5rem; transition: transform 0.3s;">+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes! We offer custom colour matching services. Contact us with a photo of your 
+                    leather and we'll help you find the perfect match from our range or create a custom mix.
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Pro Tips Section -->
+    <section style="padding: 80px 20px; background: #0a0a0a;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: white; margin-bottom: 40px; text-align: center;">
+                Pro Tips for Best Results
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;">
+                
+                <div style="text-align: center; padding: 30px;">
+                    <div style="width: 60px; height: 60px; background: #C9A962; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 20px;">1</div>
+                    <h4 style="color: white; margin-bottom: 10px;">Test First</h4>
+                    <p style="color: #888; font-size: 0.95rem;">Always test on a small, hidden area before full application.</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px;">
+                    <div style="width: 60px; height: 60px; background: #C9A962; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 20px;">2</div>
+                    <h4 style="color: white; margin-bottom: 10px;">Clean Surface</h4>
+                    <p style="color: #888; font-size: 0.95rem;">Remove all dirt and oils before applying products.</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px;">
+                    <div style="width: 60px; height: 60px; background: #C9A962; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 20px;">3</div>
+                    <h4 style="color: white; margin-bottom: 10px;">Even Application</h4>
+                    <p style="color: #888; font-size: 0.95rem;">Apply in thin, even coats for best results.</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px;">
+                    <div style="width: 60px; height: 60px; background: #C9A962; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 20px;">4</div>
+                    <h4 style="color: white; margin-bottom: 10px;">Regular Care</h4>
+                    <p style="color: #888; font-size: 0.95rem;">Condition every 6 months to extend leather life.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 60px 20px 30px; border-top: 1px solid #222;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                
+                <div>
+                    <h3 style="color: #C9A962; font-family: 'Playfair Display', serif; margin-bottom: 15px;">Car & Couch™</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        Premium leather restoration solutions for automotive and furniture.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Products</h4>
+                    <a href="#" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Foam Cleaner</a>
+                    <a href="#" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Conditioner</a>
+                    <a href="#" style="display: block; color: #666; text-decoration: none; padding: 5px 0;">Leather Dye</a>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+                    <p style="color: #666; margin-bottom: 10px;">+27 73 930 1613</p>
+                    <p style="color: #666;">steven@carandcouch.co.za</p>
+                </div>
+                
+            </div>
+            
+            <div style="border-top: 1px solid #222; padding-top: 30px; text-align: center;">
+                <p style="color: #444;">&copy; 2026 Car & Couch™. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            var nav = document.getElementById('mobileNav');
+            if (nav.style.display === 'none') {
+                nav.style.display = 'block';
+            } else {
+                nav.style.display = 'none';
+            }
+        }
+        
+        // FAQ accordion toggle
+        function toggleFaq(button) {
+            var answer = button.nextElementSibling;
+            var icon = button.querySelector('span');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+                icon.textContent = '+';
+            } else {
+                // Close all others first
+                document.querySelectorAll('.faq-answer').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-answer + div button span').forEach(span => {
+                    span.style.transform = 'rotate(0deg)';
+                    span.textContent = '+';
+                });
+                
+                // Open this one
+                answer.classList.add('active');
+                icon.style.transform = 'rotate(45deg)';
+                icon.textContent = '×';
+            }
+        }
+        
+        // Colour picker interaction
+        document.querySelectorAll('.colour-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                var colour = this.getAttribute('title');
+                alert('Selected colour: ' + colour + '\nContact us to order this specific shade!');
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,10,0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+        
+        // TODO: Add shopping cart functionality
+        // TODO: Add product image zoom on click
+        // TODO: Add stock availability checker
+        // BUG: Fix colour picker on mobile devices
+    </script>
+
+</body>
+</html>
